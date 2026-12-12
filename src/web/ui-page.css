@@ -1,0 +1,21 @@
+/* Page layout of the Human Creator windows inside Studio's .studio-page container (moved from Studio's
+   ui/studio-page.css with the windows in 4.1.0). */
+.character-page { display: grid; align-items: start; gap: 16px; min-inline-size: 0; }
+.character-settings,.character-page > .hc-content { min-inline-size: 0; }
+.character-page > .character-viewport { border-radius: 8px; border: 1px solid var(--au-line-strong); }
+.character-page > .character-viewport .asset-native-surface { height: clamp(190px,31vh,320px); }
+.studio-page .hc-main .hc-toolbar { align-items: center; }
+.studio-page .hc-content > :first-child { margin-block-start: 0; }
+@container studio-page (min-width: 680px) {
+  .character-page:has(> .character-viewport) { grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr); }
+  .character-page > .character-viewport { position: sticky; top: 0; }
+  .character-page > .character-viewport .asset-native-surface { height: clamp(260px,46vh,520px); }
+  .studio-page .studio-panel-human_creator .hc-shell { flex-direction: column; }
+  .studio-page .studio-panel-human_creator .hc-rail {
+    width: 100%; flex: none; flex-direction: row; flex-wrap: wrap; gap: 4px; border: 0;
+  }
+  .studio-page .studio-panel-human_creator .hc-rail__item { width: auto; flex-direction: row; padding: 6px 9px; gap: 5px; }
+}
+@container studio-page (max-width: 360px) {
+  .character-page { gap: 10px; }
+}

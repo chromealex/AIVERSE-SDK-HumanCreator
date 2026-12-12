@@ -2,10 +2,35 @@
   "abi": "aiverse-studio-plugin-1",
   "id": "human-creator",
   "title": "Human Creator",
-  "titles": {"ru": "Редактор персонажей"},
+  "titles": {
+    "ru": "Редактор персонажей"
+  },
   "studio": "from engine.lock.json",
   "trust": "trusted",
-  "permissions": ["project.read", "project.write"],
-  "entry": {"ui": "main.js", "style": "main.css"},
-  "replaces": ["window.human_creator", "window.human_appearance"]
+  "permissions": [
+    "project.read",
+    "project.write"
+  ],
+  "entry": {
+    "ui": "main.js",
+    "style": "main.css"
+  },
+  "contributes": {
+    "windows": [
+      {
+        "id": "creator",
+        "title": "Character Creator",
+        "titles": {
+          "ru": "Редактор персонажей"
+        }
+      },
+      {
+        "id": "appearance",
+        "title": "VIVID Appearance",
+        "titles": {
+          "ru": "Внешность VIVID"
+        }
+      }
+    ]
+  }
 }

@@ -8,7 +8,7 @@
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português do Brasil](README.pt-BR.md) · **Deutsch** · [Français](README.fr.md)
 
 Human Creator, der VIVID-Editor für digitale Menschen in AIVERSE Studio, als installierbares vertrauenswürdiges Studio-Plugin.
-Es ersetzt die eingebauten Fenster **Human Creator** und **Human Appearance** durch die Versionen des Plugins. Die
+Seit Studio 4.1 gibt es die Fenster **Character Creator** und **VIVID Appearance** nur in diesem Plugin. Die
 VIVID-Laufzeit, die MCP-Operationen (`human_edit`) und die native Bearbeitungssitzung bleiben in der Engine; das Plugin
 erreicht sie nur über die Human-Creator-Fassade (`studio.human*`, API-Version 1).
 
@@ -21,7 +21,7 @@ erreicht sie nur über die Human-Creator-Fassade (`studio.human*`, API-Version 1
 ## Installation
 
 Öffnen Sie in Studio **Plugins**, suchen Sie *Human Creator*, klicken Sie auf **Install** und aktivieren Sie es.
-Deaktivieren oder entfernen Sie das Plugin, um die eingebauten Fenster zurückzubekommen.
+Danach zeigt der Arbeitsbereich **Character** seine Fenster; vorher melden deren Tabs, dass das Plugin nicht installiert ist.
 
 ## Aus dem Quellcode bauen
 
@@ -41,11 +41,12 @@ und in `tests/package_check.py` die Prüfung durch Studios eigenen Plugin-Manage
 
 ## Funktionsweise
 
-`engine.lock.json` legt eine Engine-Revision, die vom Bundle genutzten Quellen der Human-Creator-Panels und die
-Vertragsdateien fest, jeweils mit SHA-256. Die Quellen werden nicht in dieses Repository kopiert: Der Build bündelt sie,
-während React, das UI-Kit, die native Bridge und die gemeinsamen Komponenten (Viewport, Asset-Auswahl) zur Laufzeit von
-Studio kommen, sodass das Plugin keine zweite Kopie davon enthält. Nach Engine-Änderungen neu festlegen mit
-`AIVERSE_ROOT=<checkout> python3 tools/engine.py lock`.
+Die Fenster liegen in `src/web`, aufgebaut wie `apps/studio-web/src` in Studio. `engine.lock.json` legt eine
+Engine-Revision mit SHA-256 je Datei fest: für die drei Studio-Hilfsmodule im Bundle und für die Vertragsdateien, die die
+Tests prüfen (Plugin-API, typisierte `studio.human*`-Methoden, native Fassade). React, das UI-Kit, die native Bridge und
+die gemeinsamen Komponenten (Viewport, Asset-Auswahl) kommen zur Laufzeit von Studio, sodass das Plugin keine zweite
+Kopie davon enthält. Nach Engine-Änderungen neu festlegen mit `AIVERSE_ROOT=<checkout> python3 tools/engine.py lock`.
+Native Aufnahmeprüfungen für macOS liegen in `tests/native`.
 
 ## Lizenz
 

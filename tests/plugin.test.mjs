@@ -1,7 +1,7 @@
 // Smoke test of the built bundle (build/plugin/main.js) against a fake Studio plugin API:
 // - the module loads without React (Studio binds it in activate);
 // - it carries no copy of Studio-owned modules (bridge, UI kit, native overlay, viewport host, asset picker, mock);
-// - activate() replaces exactly the two built-in windows and the replacements render with Studio's React and UI;
+// - activate() registers exactly the windows of plugin.json and they render with Studio's React and UI;
 // - a Studio without plugin components is refused with a readable error.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,7 +35,7 @@ function fakeStudio(overrides = {}) {
       NativeViewport: ({ label }) => React.createElement('div', { 'data-viewport': label }),
       AssetReferencePicker: () => React.createElement('div', { 'data-picker': '' }),
     },
-    parts: { replace: (part, id, render) => { parts.push({ part, id, render }); return { dispose() {} }; } },
+    windows: { register: (id, render) => { parts.push({ id, render }); return { dispose() {} }; } },
     invoke: (method, params) => { calls.push([method, params]); return new Promise(() => {}); },
     nativeConnected: () => false,
     events: { on: () => ({ dispose() {} }) },
@@ -48,18 +48,19 @@ function fakeStudio(overrides = {}) {
 test('bundle carries no Studio-owned module', () => {
   const owned = ['/bridge.ts', '/ui/', '/nativeOverlay.ts', '/SpectraDockViewport', '/AssetReferencePicker', '/mock.ts', '/pluginHost.ts'];
   assert.deepEqual(inputs.filter(p => owned.some(o => p.includes(o))), []);
-  assert.ok(inputs.includes('apps/studio-web/src/panels/generated/HumanCreatorPanel.tsx'));
+  assert.ok(!inputs.some(p => /panels\/(generated\/)?Human/.test(p)), 'Human windows come from src/web, not the engine');
 });
 
-test('activate replaces the two built-in windows and they render', async () => {
+test('activate registers the windows of plugin.json and they render', async () => {
   const plugin = await import(bundle);
   assert.equal(plugin.HUMAN_CREATOR_API, 1);
   const { studio, parts } = fakeStudio();
   plugin.activate(studio);
-  assert.deepEqual(parts.map(p => p.part).sort(), ['window.human_appearance', 'window.human_creator']);
-  for (const { part, render } of parts) {
-    const html = renderToStaticMarkup(render({ panel: part.slice(7), projectPath: '/project' }, null));
-    assert.ok(html.length > 100, part + ' rendered ' + html.length + ' characters');
+  const declared = JSON.parse(readFileSync(new URL('../plugin/plugin.json', import.meta.url), 'utf8')).contributes.windows.map(w => w.id);
+  assert.deepEqual(parts.map(p => p.id).sort(), [...declared].sort());
+  for (const { id, render } of parts) {
+    const html = renderToStaticMarkup(render({ panel: 'plugin:human-creator/' + id, projectPath: '/project' }, null));
+    assert.ok(html.length > 100, id + ' rendered ' + html.length + ' characters');
   }
 });
 

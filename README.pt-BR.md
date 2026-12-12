@@ -8,7 +8,7 @@
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Português do Brasil** · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 Human Creator, o editor de humanos digitais VIVID do AIVERSE Studio, como plugin confiável instalável no Studio.
-Ele substitui as janelas integradas **Human Creator** e **Human Appearance** pelas versões do plugin. O runtime do
+Desde o Studio 4.1, as janelas **Character Creator** e **VIVID Appearance** vêm apenas neste plugin. O runtime do
 VIVID, as operações MCP (`human_edit`) e a sessão de edição nativa continuam no motor; o plugin só os acessa pela
 fachada do Human Creator (`studio.human*`, versão de API 1).
 
@@ -20,8 +20,8 @@ fachada do Human Creator (`studio.human*`, versão de API 1).
 
 ## Instalação
 
-Abra **Plugins** no Studio, procure *Human Creator*, clique em **Install** e ative-o. Desative ou remova
-o plugin para voltar às janelas integradas.
+Abra **Plugins** no Studio, procure *Human Creator*, clique em **Install** e ative-o. O espaço de trabalho
+**Character** passa a mostrar as janelas; antes da instalação, as abas avisam que o plugin não está instalado.
 
 ## Compilar a partir do código-fonte
 
@@ -41,11 +41,12 @@ e rodar em `tests/package_check.py` a verificação do próprio gerenciador de p
 
 ## Como funciona
 
-`engine.lock.json` fixa uma revisão do motor, as fontes dos painéis do Human Creator usadas pelo bundle e os
-arquivos de contrato, cada um com seu SHA-256. As fontes não são copiadas para este repositório: o build as empacota,
-enquanto React, o kit de UI, a ponte nativa e os componentes compartilhados (viewport, seletor de assets) vêm do Studio
-em tempo de execução, então o plugin não carrega uma segunda cópia deles. Após mudanças no motor, fixe de novo com
-`AIVERSE_ROOT=<checkout> python3 tools/engine.py lock`.
+As janelas ficam em `src/web`, com a mesma estrutura de `apps/studio-web/src` do Studio. `engine.lock.json` fixa uma
+revisão do motor, com SHA-256 por arquivo, para os três módulos auxiliares do Studio incluídos no bundle e para os
+arquivos de contrato verificados pelos testes (API de plugins, métodos tipados `studio.human*`, fachada nativa). React,
+o kit de UI, a ponte nativa e os componentes compartilhados (viewport, seletor de assets) vêm do Studio em tempo de
+execução, então o plugin não carrega uma segunda cópia deles. Após mudanças no motor, fixe de novo com
+`AIVERSE_ROOT=<checkout> python3 tools/engine.py lock`. As verificações nativas com capturas para macOS ficam em `tests/native`.
 
 ## Licença
 

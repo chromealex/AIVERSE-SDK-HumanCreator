@@ -8,7 +8,7 @@
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português do Brasil](README.pt-BR.md) · [Deutsch](README.de.md) · **Français**
 
 Human Creator, l'éditeur d'humains numériques VIVID d'AIVERSE Studio, sous forme de plugin de confiance installable dans Studio.
-Il remplace les fenêtres intégrées **Human Creator** et **Human Appearance** par les versions du plugin. Le runtime
+Depuis Studio 4.1, les fenêtres **Character Creator** et **VIVID Appearance** ne sont fournies que par ce plugin. Le runtime
 VIVID, les opérations MCP (`human_edit`) et la session d'édition native restent dans le moteur ; le plugin n'y accède
 que par la façade Human Creator (`studio.human*`, version d'API 1).
 
@@ -20,8 +20,8 @@ que par la façade Human Creator (`studio.human*`, version d'API 1).
 
 ## Installation
 
-Ouvrez **Plugins** dans Studio, cherchez *Human Creator*, cliquez sur **Install** et activez-le. Désactivez
-ou supprimez le plugin pour retrouver les fenêtres intégrées.
+Ouvrez **Plugins** dans Studio, cherchez *Human Creator*, cliquez sur **Install** et activez-le. L'espace de
+travail **Character** affiche alors ses fenêtres ; avant l'installation, leurs onglets indiquent que le plugin n'est pas installé.
 
 ## Compiler depuis les sources
 
@@ -41,11 +41,12 @@ et lancer dans `tests/package_check.py` la vérification du gestionnaire de plug
 
 ## Fonctionnement
 
-`engine.lock.json` fige une révision du moteur, les sources des panneaux Human Creator utilisées par le bundle
-et les fichiers de contrat, chacun avec son SHA-256. Les sources ne sont pas copiées dans ce dépôt : la compilation
-les empaquette, tandis que React, le kit d'interface, le pont natif et les composants partagés (viewport, sélecteur
-d'assets) sont fournis par Studio à l'exécution ; le plugin n'en embarque donc pas de seconde copie. Après une
-modification du moteur, figez à nouveau avec `AIVERSE_ROOT=<checkout> python3 tools/engine.py lock`.
+Les fenêtres se trouvent dans `src/web`, organisées comme `apps/studio-web/src` dans Studio. `engine.lock.json` fige
+une révision du moteur, avec le SHA-256 de chaque fichier, pour les trois modules d'aide de Studio inclus dans le bundle
+et pour les fichiers de contrat vérifiés par les tests (API des plugins, méthodes typées `studio.human*`, façade native).
+React, le kit d'interface, le pont natif et les composants partagés (viewport, sélecteur d'assets) sont fournis par Studio
+à l'exécution ; le plugin n'en embarque donc pas de seconde copie. Après une modification du moteur, figez à nouveau avec
+`AIVERSE_ROOT=<checkout> python3 tools/engine.py lock`. Les vérifications natives par capture pour macOS sont dans `tests/native`.
 
 ## Licence
 

@@ -1,6 +1,7 @@
-// Builds the plugin bundle (build/plugin/main.js + main.css) from the engine's Human Creator sources pinned in
-// engine.lock.json. The sources are never copied into this repository: they are read from AIVERSE_ROOT (a checkout
-// at the pinned revision) or from build/engine/<revision> (tools/engine.py fetch).
+// Builds the plugin bundle (build/plugin/main.js + main.css). The Human Creator windows live in src/web (same layout
+// as apps/studio-web/src in AIVERSE). The few Studio helpers they import (clipboard, asset kinds, dock events) are
+// read from the engine revision pinned in engine.lock.json: AIVERSE_ROOT (a checkout at that revision) or
+// build/engine/<revision> (tools/engine.py fetch).
 //
 // Studio-owned modules are not bundled. React, the bridge, the UI kit and the shared components (native viewport
 // host, asset picker) become live bindings that src/studio.js fills from activate(studio), so the plugin runs on
@@ -8,6 +9,8 @@
 //
 // Usage: node tools/build.mjs [--discover] [--metafile build/meta.json]
 //   --discover: skip the pin check and only list the engine files the bundle uses (tools/engine.py lock).
+// Imports from src/web resolve locally first; a relative import with no local file is a Studio module: a run-time
+// shim when it is in PROVIDED, otherwise the pinned engine file.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +22,8 @@ const lock = existsSync(join(root, 'engine.lock.json')) ? JSON.parse(readFileSyn
 if (discover && !process.env.AIVERSE_ROOT) { console.error('--discover needs AIVERSE_ROOT'); process.exit(1); }
 const engine = process.env.AIVERSE_ROOT ? resolve(process.env.AIVERSE_ROOT) : join(root, 'build', 'engine', lock.revision);
 const web = join(engine, 'apps', 'studio-web', 'src');
-if (!existsSync(join(web, 'humanCreatorApi.ts'))) {
+const local = join(root, 'src', 'web');
+if (!existsSync(join(web, 'clipboard.ts'))) {
   console.error('Engine sources not found. Run `python3 tools/engine.py fetch` or set AIVERSE_ROOT to an AIVERSE checkout.');
   process.exit(1);
 }
@@ -39,15 +43,16 @@ function importedNames() {
   for (const shim of new Set(Object.values(PROVIDED))) names[shim] = new Set();
   const re = /import\s+(type\s+)?(?:(\w+)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s*['"]([^'"]+)['"]/g;
   const walk = dir => readdirSync(dir).flatMap(n => statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : /\.tsx?$/.test(n) ? [join(dir, n)] : []);
-  const files = discover ? walk(web).map(f => relative(engine, f)) : lock.files.map(f => f.path);
-  for (const path of files) {
-    const text = readFileSync(join(engine, path), 'utf8');
+  const pinned = discover ? walk(web) : lock.files.map(f => join(engine, f.path));
+  const files = [...walk(local).map(f => [local, f]), ...pinned.map(f => [web, f])];
+  for (const [base, path] of files) {
+    const text = readFileSync(path, 'utf8');
     for (const m of text.matchAll(re)) {
       if (m[1]) continue;
       const spec = m[4];
       let key = spec === 'react' || spec === 'lucide-react' ? spec : null;
       if (!key && spec.startsWith('.')) {
-        const target = relative(web, resolve(dirname(join(engine, path)), spec)).replace(/\\/g, '/').replace(/\.tsx?$/, '');
+        const target = relative(base, resolve(dirname(path), spec)).replace(/\\/g, '/').replace(/\.tsx?$/, '');
         key = PROVIDED[target] ?? null;
       }
       if (!key) continue;
@@ -114,13 +119,18 @@ const result = await esbuild.build({
   plugins: [{
     name: 'aiverse-studio',
     setup(b) {
-      b.onResolve({ filter: /^engine:/ }, a => ({ path: join(web, a.path.slice(7)) + '.tsx' }));
       b.onResolve({ filter: /^(react|react\/jsx-runtime|lucide-react)$/ }, a => ({ path: a.path, namespace: 'studio' }));
       b.onResolve({ filter: /^studio:/ }, a => ({ path: a.path.slice(7), namespace: 'studio' }));
       b.onResolve({ filter: /^\./ }, a => {
-        if (!a.importer.startsWith(web)) return undefined;
-        const target = relative(web, resolve(a.resolveDir, a.path)).replace(/\\/g, '/').replace(/\.tsx?$/, '');
-        return PROVIDED[target] ? { path: PROVIDED[target], namespace: 'studio' } : undefined;
+        const base = a.importer.startsWith(local) ? local : a.importer.startsWith(web) ? web : null;
+        if (!base) return undefined;
+        const target = relative(base, resolve(a.resolveDir, a.path)).replace(/\\/g, '/').replace(/\.tsx?$/, '');
+        if (PROVIDED[target]) return { path: PROVIDED[target], namespace: 'studio' };
+        if (base === web) return undefined;
+        const found = ['', '.ts', '.tsx'].map(ext => join(local, target + ext)).find(f => existsSync(f) && statSync(f).isFile());
+        if (found) return { path: found };
+        const studio = ['.ts', '.tsx'].map(ext => join(web, target + ext)).find(existsSync);
+        return studio ? { path: studio } : { errors: [{ text: `${a.path}: neither in src/web nor a pinned Studio file` }] };
       });
       b.onLoad({ filter: /.*/, namespace: 'studio' }, a => ({ contents: virtual[a.path], loader: 'js', resolveDir: root }));
     },
@@ -142,4 +152,4 @@ mkdirSync(join(root, 'build'), { recursive: true });
 writeFileSync(join(root, 'build', 'inputs.json'), JSON.stringify(inputs.sort(), null, 1) + '\n');
 const i = process.argv.indexOf('--metafile');
 if (i > 0) writeFileSync(resolve(process.argv[i + 1]), JSON.stringify(result.metafile));
-console.log(`built build/plugin/main.js from ${inputs.length} engine files at ${lock.revision.slice(0, 12)}`);
+console.log(`built build/plugin/main.js: ${Object.keys(result.metafile.inputs).filter(p => resolve(root, p).startsWith(local)).length} plugin files, ${inputs.length} pinned Studio files at ${lock.revision.slice(0, 12)}`);

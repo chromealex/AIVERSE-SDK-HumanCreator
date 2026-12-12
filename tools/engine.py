@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Engine sources of the Human Creator plugin, pinned in engine.lock.json.
 
-The plugin bundles the engine's own Human Creator window sources (apps/studio-web/src/...) at one revision; they are
-never copied into this repository.
+The Human Creator windows live in this repository (src/web). The lock pins one engine revision for two things:
+the few Studio helpers the bundle imports (clipboard, asset kinds, dock events) and the contract files the tests
+check against: the plugin API, the typed studio.human* methods and their native handlers.
 
   python3 tools/engine.py lock     # AIVERSE_ROOT=<checkout>: pin its HEAD and the files the bundle uses
   python3 tools/engine.py fetch    # download the pinned files into build/engine/<revision> and check SHA-256
@@ -15,8 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "engine.lock.json"
 REPOSITORY = "https://github.com/chromealex/AIVERSE"
 # Studio side the bundle talks to: kept in the lock so a change there shows up as a lock diff.
-CONTRACT = ["apps/studio-web/src/humanCreatorApi.ts", "apps/studio-web/src/pluginHost.ts",
-            "apps/studio-native/StudioHumanCreator.h"]
+CONTRACT = ["apps/studio-web/src/pluginHost.ts", "apps/studio-web/src/types.ts",
+            "apps/studio-native/StudioHumanCreator.h", "apps/studio-native/StudioHumanCreator.cpp",
+            "apps/studio-native/StudioHost.cpp", "apps/studio-native/StudioSession.cpp", "apps/studio-native/StudioSession.h"]
 
 
 def sha(path):
