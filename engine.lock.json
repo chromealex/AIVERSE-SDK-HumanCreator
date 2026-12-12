@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/chromealex/AIVERSE",
-  "revision": "1e987fe1978002de000f050808a224c04a1e1e0b",
+  "revision": "4790eb45489ae56889e21c678826181bee464dc9",
   "studio": ">=4.1.0 <5.0.0",
   "files": [
     {
