@@ -1,0 +1,157 @@
+{
+  "repository": "https://github.com/chromealex/AIVERSE",
+  "revision": "1e987fe1978002de000f050808a224c04a1e1e0b",
+  "studio": ">=4.1.0 <5.0.0",
+  "files": [
+    {
+      "path": "apps/studio-web/src/assetTree.ts",
+      "sha256": "3441388038d3b51afd5d0b86a0c2d6f4c7b13bb35366af5eb03fead359dee390"
+    },
+    {
+      "path": "apps/studio-web/src/clipboard.ts",
+      "sha256": "c6f822cd3af26cccab1b7bd20caec4dfd342fc1f87c46cccd4cd0a9955bbfc97"
+    },
+    {
+      "path": "apps/studio-web/src/humanCreatorApi.ts",
+      "sha256": "23e76a4a78525df91dbbf336a8da05d50e54f1a22862a31d58b7044889093592"
+    },
+    {
+      "path": "apps/studio-web/src/nestedDock.ts",
+      "sha256": "0573b75d71f8922856eb8097ec853a98249c0f5ec58b37543e4c6b18bae1ebd4"
+    },
+    {
+      "path": "apps/studio-web/src/panels/CharacterViewport.tsx",
+      "sha256": "4921dc4e2fd71e645cc7542887ae0c02e2b322b373ac5055c4a3a1efcebae6ff"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanCreatorUi.tsx",
+      "sha256": "f91919fb19194e82abc32099587a6a76e40b821dc9bd9cfbeb960dd437054f85"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanCrowdControls.tsx",
+      "sha256": "899e6a5a97ae687269f8039b5525cdb389f35c50e7b4d90292164ce3f9c1e659"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanDnaCreator.tsx",
+      "sha256": "e1de9b56bd919bec0fa06f34331944e0c32c43fd4bfc851c8525be9acff2cad9"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanFaceBlend.tsx",
+      "sha256": "d465f755f7b332b17ba76562fc7ed3b674d0384bf2cf9e1ffade91082d74398f"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanFaceControls.tsx",
+      "sha256": "a86f529f85b52bffdaf7c66a3588df3241f657601e174c5d2df27e18219e1783"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanHairstyleControls.tsx",
+      "sha256": "168af4b761d7557d4dd8b9998d478537252984518821eea05d3dd58c8eda47cf"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanHeadLibrary.tsx",
+      "sha256": "e4cf495335363c13d096f1397961e3d15d87dbd10f384c7d42c711212853ddc8"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanMakeupControls.tsx",
+      "sha256": "7f17a2ee3e6c44bdbbcb38f5761c9f41187a680db6d405167271e3ba04ebdfee"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanMetaHumanControls.tsx",
+      "sha256": "d7a34d93c01a15ad109c7527718e45f089a6fb1e22cb472d5b0741bc0fe69b8a"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanPackageControls.tsx",
+      "sha256": "b7a67bafbdc929142594d784434ada6a3fa5f52911bde9774fc950d7ac0fcd7c"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanPortraitLibrary.tsx",
+      "sha256": "17b59b9597bd115a54d2e782ea39df8ff89c32a393db293630b7bd25edf6fe46"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanPreviewAnimationControls.tsx",
+      "sha256": "ae867b0682d695d58f24bb6b04d10d3f455cdfd70a128e6d83ec01b92dc61a92"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanReferenceControls.tsx",
+      "sha256": "ad42f4a459e17b4932881484f518e038616bcbf90b3ef6a00de1ee9dda526a72"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanSculptControls.tsx",
+      "sha256": "67bbff54d4926d8ad17a70ef8f6b5026ecab309a910c82e8d9234bd1162e430d"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanSkinGenerator.tsx",
+      "sha256": "b6d5c84bbaeb6ecc1a6218f5907bb001c724b3addd87559ff6dbb9290e4d7a74"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanStudioLightingControls.tsx",
+      "sha256": "f37c0b7f20e3a232138b6ae008a716d1eb6dec17d6eeba31dba0e28507c30e23"
+    },
+    {
+      "path": "apps/studio-web/src/panels/HumanWardrobeControls.tsx",
+      "sha256": "d175748b4ff51122e159a43dd7201bb3a3490e1d30b921abfd73e0911abff248"
+    },
+    {
+      "path": "apps/studio-web/src/panels/generated/HumanAppearancePanel.css",
+      "sha256": "5f3134c1d46fcb03fb0041500f9a81960c266f0b4284275a17d8e612945d5a5b"
+    },
+    {
+      "path": "apps/studio-web/src/panels/generated/HumanAppearancePanel.tsx",
+      "sha256": "1b13570567b510435ba87afcbf836328f9fc2dd41b8938a189c405a92e2d8bb1"
+    },
+    {
+      "path": "apps/studio-web/src/panels/generated/HumanCreatorPanel.css",
+      "sha256": "54504bcd2ec40958f2841ccea3e1af3b904df0c74c717588a326d30a93803f64"
+    },
+    {
+      "path": "apps/studio-web/src/panels/generated/HumanCreatorPanel.tsx",
+      "sha256": "ffc4cad9bfd3ca33c81418dbacdc13501bb608398669bf22c9ac97cd7d9b56f3"
+    },
+    {
+      "path": "apps/studio-web/src/panels/headLibrary.ts",
+      "sha256": "34807f5fa596abd62b5e7dd959de9f001a65f57e76e0ca0109a25fc3040557f7"
+    },
+    {
+      "path": "apps/studio-web/src/panels/humanCreatorSchema.ts",
+      "sha256": "42853855bc7292edeb292608d655528f401b8e84cb81d4b8910834877dbba0ad"
+    },
+    {
+      "path": "apps/studio-web/src/panels/humanLookSchema.ts",
+      "sha256": "57e56154ebd3d0c12bbb1017b7e0b509cf4f575790be4a29f68c002504985603"
+    },
+    {
+      "path": "apps/studio-web/src/panels/humanPortraitPresets.ts",
+      "sha256": "a3be7aefab2bd6747b4c430908be09a08119fe27b3755a009f85ca632695cd1a"
+    },
+    {
+      "path": "apps/studio-web/src/panels/referenceStore.ts",
+      "sha256": "3c1a2b5407fbbaddecd8eb159b0a2473dad24e7c2c670468342d045f7f9bf297"
+    },
+    {
+      "path": "apps/studio-web/src/panels/sculptBrushStore.ts",
+      "sha256": "ea3726f0421797289acbf6f24064a0887be2ee883409550c26774ff0435542d9"
+    },
+    {
+      "path": "apps/studio-web/src/panels/useHumanLook.ts",
+      "sha256": "30f25eef064103e2c48723a2b26d774f6ca6a79d8e799f87b29d0b0b6804f610"
+    },
+    {
+      "path": "apps/studio-web/src/panels/useOutfit.ts",
+      "sha256": "420e4633fd91e9132e3bc777b813a141ad444498248d092bb5f83ed34c4de479"
+    }
+  ],
+  "contract": [
+    {
+      "path": "apps/studio-web/src/humanCreatorApi.ts",
+      "sha256": "23e76a4a78525df91dbbf336a8da05d50e54f1a22862a31d58b7044889093592"
+    },
+    {
+      "path": "apps/studio-web/src/pluginHost.ts",
+      "sha256": "c391daf769a99ce7c1cdb1c96ccfea27ba25fa7f05b606f1c37c2a286872548f"
+    },
+    {
+      "path": "apps/studio-native/StudioHumanCreator.h",
+      "sha256": "be6e96426cd09751e79b8397958613e8c8ebe9c860d43dafafeccae8ceb1e3c6"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Engine checkout for Studio's plugin manager check
+        run: |
+          rev=$(python3 -c "import json;print(json.load(open('engine.lock.json'))['revision'])")
+          git init -q aiverse && cd aiverse
+          git remote add origin https://github.com/chromealex/AIVERSE.git
+          git sparse-checkout set tools/studio-plugins tools/pkg
+          git fetch -q --depth 1 --filter=blob:none origin "$rev"
+          git checkout -q FETCH_HEAD
+      - run: npm install
+      - name: Fetch pinned engine sources
+        run: python3 tools/engine.py fetch
+      - run: npm run build
+      - run: npm test
+      - run: npm run package
+      - name: Studio plugin manager accepts the package
+        run: AIVERSE_ROOT=aiverse python3 tests/package_check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HumanCreator
+          path: dist/*.zip

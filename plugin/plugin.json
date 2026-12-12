@@ -1,0 +1,11 @@
+{
+  "abi": "aiverse-studio-plugin-1",
+  "id": "human-creator",
+  "title": "Human Creator",
+  "titles": {"ru": "Редактор персонажей"},
+  "studio": "from engine.lock.json",
+  "trust": "trusted",
+  "permissions": ["project.read", "project.write"],
+  "entry": {"ui": "main.js", "style": "main.css"},
+  "replaces": ["window.human_creator", "window.human_appearance"]
+}
