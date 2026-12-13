@@ -76,3 +76,25 @@ export function headRecipe(family: Family, first: string, second: string, mix: n
   const file = style === 'clay' ? 'clay' : first + '-' + style;
   return { path: (actor ? 'VividActors/' : 'VividHeads/') + family + '/' + file + '.gltf', face, look };
 }
+
+/** Library heads from the project's content (`VividHeads/...`, `VividActors/...`) or from a mounted asset pack
+ *  (`packs/<id>/VividHeads/...`, AIVERSE-PACKAGES vivid-heads / vivid-actors). Returns the library path the panel
+ *  works with (family and style come from it), or null for anything else. */
+const LIBRARY = /^(?:packs\/([a-z0-9_-]+)\/)?((?:VividHeads|VividActors)\/.+)$/;
+export function libraryPath(path: string): { path: string; pack: string | null } | null {
+  const m = LIBRARY.exec(path);
+  return m ? { path: m[2], pack: m[1] ?? null } : null;
+}
+/** Library path -> asset guid. The project's own copy in content wins over a pack; among packs the first one in
+ *  path order wins, so the choice does not depend on the order Studio lists assets in. */
+export function libraryFiles(files: ReadonlyArray<{ path: string; guid?: string }>): Record<string, string> {
+  const found: Record<string, { guid: string; rank: string }> = {};
+  for (const f of files) {
+    const lib = f.guid ? libraryPath(f.path) : null;
+    if (!lib) continue;
+    const rank = lib.pack === null ? '' : 'pack:' + lib.pack;
+    const prev = found[lib.path];
+    if (!prev || rank < prev.rank) found[lib.path] = { guid: f.guid!, rank };
+  }
+  return Object.fromEntries(Object.entries(found).map(([k, v]) => [k, v.guid]));
+}

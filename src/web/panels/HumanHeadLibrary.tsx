@@ -3,7 +3,7 @@ import { invoke } from '../bridge';
 import { invokeHuman } from '../humanCreatorApi';
 import { StudioButton, StudioSelect } from '../ui';
 import { HcCard, HcSlider } from './HumanCreatorUi';
-import { headFamilies, headStyles, headRecipe, refreshPortraitLook, irisDefaults, browCoverage, browPigment, type Family, type Style } from './headLibrary';
+import { headFamilies, headStyles, headRecipe, refreshPortraitLook, irisDefaults, browCoverage, browPigment, libraryFiles, type Family, type Style } from './headLibrary';
 import type { HumanLookState } from './useHumanLook';
 
 export default function HumanHeadLibrary({ h, onShow }: { h: HumanLookState; onShow: () => void }) {
@@ -18,9 +18,8 @@ export default function HumanHeadLibrary({ h, onShow }: { h: HumanLookState; onS
     let active = true;
     void invoke('studio.assets', {}).then(r => {
       if (!active) return;
-      const paths: Record<string, string> = {};
-      for (const f of r.files) if (f.guid && /^(VividHeads|VividActors)\//.test(f.path)) paths[f.path] = f.guid;
-      setFiles(paths);
+      // Keys are library paths (VividHeads/... or VividActors/...), also for heads from asset packs (packs/<id>/...).
+      setFiles(libraryFiles(r.files));
     }).catch(e => { if (active) h.setError(String(e)); });
     return () => { active = false; };
   }, []);
@@ -44,7 +43,7 @@ export default function HumanHeadLibrary({ h, onShow }: { h: HumanLookState; onS
   const recipe = headRecipe(family, first, second, mix, style, actor);
   const guid = files[recipe.path];
   if (!Object.keys(files).length) return <HcCard title="Базовые головы VIVID"
-    hint="Распакуйте VividActors или VividHeads в папку content проекта и откройте проект заново.">
+    hint="Установите пак vivid-heads или vivid-actors из каталога либо распакуйте VividActors или VividHeads в папку content проекта и откройте проект заново.">
     <span className="hc-hint">Без пакета пресеты ниже меняют черты исходной модели.</span></HcCard>;
   const options = Object.entries(headFamilies[family]).map(([id, name]) => <option key={id} value={id}>{name}</option>);
   const applyDetail = () => void h.run(async () => {
