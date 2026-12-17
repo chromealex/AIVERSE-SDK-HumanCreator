@@ -1,11 +1,11 @@
 {
   "repository": "https://github.com/chromealex/AIVERSE",
-  "revision": "64585733d38bec34423fd5ccd6ae8fd19bf9aed8",
-  "studio": ">=4.1.0 <5.0.0",
+  "revision": "78c8b660945627e04f0d2ea17ec678a91e88b6ba",
+  "studio": ">=4.1.0 <5.1.0",
   "files": [
     {
       "path": "apps/studio-web/src/assetTree.ts",
-      "sha256": "3441388038d3b51afd5d0b86a0c2d6f4c7b13bb35366af5eb03fead359dee390"
+      "sha256": "2ab85fed94d697d0391f8f580d1071cee2046ef63d7852f6a5bd46d3bd91d6b6"
     },
     {
       "path": "apps/studio-web/src/clipboard.ts",
@@ -13,17 +13,17 @@
     },
     {
       "path": "apps/studio-web/src/nestedDock.ts",
-      "sha256": "5c9fbed7bf80f9ac4eaca8a5b52c2ef14ffde198932bd304b0107c0b7dc7c685"
+      "sha256": "d2c208495a29320b37943de907ace316f6836d19208442d94a56df6af0f609a9"
     }
   ],
   "contract": [
     {
       "path": "apps/studio-web/src/pluginHost.ts",
-      "sha256": "36dfef3f4d4c03f05683875aa042228fb9dfc352c36e883ce12dd2252dfb705c"
+      "sha256": "8b66e644226f835d2b835907deafe17b4b9d1e982ceb5746a4802db5da1cbe7d"
     },
     {
       "path": "apps/studio-web/src/types.ts",
-      "sha256": "897cab4c588bf6239e26e25fcc60379bfaee4a789356bd2477c15aec3cdd8b8e"
+      "sha256": "2425c4fa996963226a6d7ee23692078aab0781b9895849e42a36d112e527a79a"
     },
     {
       "path": "apps/studio-native/StudioHumanCreator.h",
@@ -35,15 +35,15 @@
     },
     {
       "path": "apps/studio-native/StudioHost.cpp",
-      "sha256": "9e1fc8a53c3f8118643951296a3112bbd6d69d6dcf7106f4904112ee817bb47e"
+      "sha256": "49437a6f0150d7ce0c2ce015c7bd61f0d6dead90ab35c3a33e0a53fe5ce1076b"
     },
     {
       "path": "apps/studio-native/StudioSession.cpp",
-      "sha256": "e97e604c436446bbd5927588565d3386260365c672fda9ee9f0f56e258b9af6e"
+      "sha256": "cec656a3575bdd0994e7459d72b8842d82602ed05d0b130c3d53eed96b84b058"
     },
     {
       "path": "apps/studio-native/StudioSession.h",
-      "sha256": "9d2afb75c8aa16ce19b065a1f73ffd2da2c8febb20cb4d41386dc3ae6a1a7418"
+      "sha256": "57fd93aebe7e9dc1b3fa84ab82f2372d67a87de7d3ef49b5ffe6807504bab7ea"
     }
   ]
 }

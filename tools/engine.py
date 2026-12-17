@@ -45,7 +45,7 @@ def lock():
     data = {
         "repository": REPOSITORY,
         "revision": revision,
-        "studio": previous.get("studio", ">=4.1.0 <5.0.0"),
+        "studio": previous.get("studio", ">=4.1.0 <5.1.0"),
         "files": [{"path": p, "sha256": sha(engine / p)} for p in inputs],
         "contract": [{"path": p, "sha256": sha(engine / p)} for p in CONTRACT],
     }

@@ -14,7 +14,7 @@ API 버전 1)를 통해서만 이들에 접근합니다.
 
 ## 요구 사항
 
-- AIVERSE Studio `>=4.1.0 <5.0.0` (데스크톱 앱: 편집은 네이티브 Studio 세션에서 실행됩니다).
+- AIVERSE Studio `>=4.1.0 <5.1.0` (데스크톱 앱: 편집은 네이티브 Studio 세션에서 실행됩니다).
 - 신뢰 플러그인: Studio는 AIVERSE-PACKAGES 카탈로그에서, 또는 Dev 모드에서 경고 후 로컬 폴더에서 설치합니다.
 - 권한: `project.read`, `project.write`.
 

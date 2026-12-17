@@ -111,9 +111,10 @@ const virtual = {
 };
 
 const allowed = new Set(lock.files.map(f => f.path));
+// Suppress source location comments when Studio and the SDK use separate checkouts.
 const result = await esbuild.build({
   entryPoints: [join(root, 'src', 'main.js')],
-  bundle: true, format: 'esm', jsx: 'automatic', target: 'es2022', minify: false, legalComments: 'none',
+  bundle: true, format: 'esm', jsx: 'automatic', target: 'es2022', minifyWhitespace: true, legalComments: 'none',
   outfile: join(root, 'build', 'plugin', 'main.js'), metafile: true, logLevel: 'warning', logLimit: 0,
   loader: { '.css': 'css', '.svg': 'dataurl', '.png': 'dataurl' },
   plugins: [{

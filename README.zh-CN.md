@@ -13,7 +13,7 @@ Human Creator 是 AIVERSE Studio 的 VIVID 数字人编辑器，本仓库将其�
 
 ## 要求
 
-- AIVERSE Studio `>=4.1.0 <5.0.0`（桌面应用：编辑在原生 Studio 会话中进行）。
+- AIVERSE Studio `>=4.1.0 <5.1.0`（桌面应用：编辑在原生 Studio 会话中进行）。
 - 受信任插件：Studio 从 AIVERSE-PACKAGES 目录安装，或在 Dev 模式下经警告后从本地文件夹安装。
 - 权限：`project.read`、`project.write`。
 

@@ -14,7 +14,7 @@ them only through the Human Creator facade (`studio.human*`, API version 1).
 
 ## Requirements
 
-- AIVERSE Studio `>=4.1.0 <5.0.0` (desktop app: editing runs in the native Studio session).
+- AIVERSE Studio `>=4.1.0 <5.1.0` (desktop app: editing runs in the native Studio session).
 - Trusted plugin: Studio installs it from the AIVERSE-PACKAGES catalog, or from a local folder in Dev mode after a warning.
 - Permissions: `project.read`, `project.write`.
 

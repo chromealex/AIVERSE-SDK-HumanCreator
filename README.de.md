@@ -14,7 +14,7 @@ erreicht sie nur über die Human-Creator-Fassade (`studio.human*`, API-Version 1
 
 ## Voraussetzungen
 
-- AIVERSE Studio `>=4.1.0 <5.0.0` (Desktop-App: Bearbeitung läuft in der nativen Studio-Sitzung).
+- AIVERSE Studio `>=4.1.0 <5.1.0` (Desktop-App: Bearbeitung läuft in der nativen Studio-Sitzung).
 - Vertrauenswürdiges Plugin: Studio installiert es aus dem AIVERSE-PACKAGES-Katalog oder im Dev-Modus nach einer Warnung aus einem lokalen Ordner.
 - Berechtigungen: `project.read`, `project.write`.
 

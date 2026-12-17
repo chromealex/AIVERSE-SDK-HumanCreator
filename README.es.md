@@ -14,7 +14,7 @@ a ellos a través de la fachada de Human Creator (`studio.human*`, versión de A
 
 ## Requisitos
 
-- AIVERSE Studio `>=4.1.0 <5.0.0` (aplicación de escritorio: la edición se ejecuta en la sesión nativa de Studio).
+- AIVERSE Studio `>=4.1.0 <5.1.0` (aplicación de escritorio: la edición se ejecuta en la sesión nativa de Studio).
 - Plugin de confianza: Studio lo instala desde el catálogo AIVERSE-PACKAGES o desde una carpeta local en modo Dev tras una advertencia.
 - Permisos: `project.read`, `project.write`.
 

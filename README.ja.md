@@ -14,7 +14,7 @@ Human Creator は AIVERSE Studio の VIVID デジタルヒューマンエディ�
 
 ## 要件
 
-- AIVERSE Studio `>=4.1.0 <5.0.0`（デスクトップアプリ：編集はネイティブ Studio セッションで実行されます）。
+- AIVERSE Studio `>=4.1.0 <5.1.0`（デスクトップアプリ：編集はネイティブ Studio セッションで実行されます）。
 - 信頼済みプラグイン：Studio は AIVERSE-PACKAGES カタログから、または Dev モードで警告の後にローカルフォルダーからインストールします。
 - 権限：`project.read`、`project.write`。
 

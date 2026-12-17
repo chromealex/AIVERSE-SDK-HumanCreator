@@ -1,7 +1,7 @@
 {
   "name": "aiverse-sdk-humancreator",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Human Creator for AIVERSE Studio as an installable trusted plugin.",
   "type": "module",
   "license": "MIT",

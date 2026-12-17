@@ -14,7 +14,7 @@ que par la façade Human Creator (`studio.human*`, version d'API 1).
 
 ## Prérequis
 
-- AIVERSE Studio `>=4.1.0 <5.0.0` (application de bureau : l'édition s'exécute dans la session native de Studio).
+- AIVERSE Studio `>=4.1.0 <5.1.0` (application de bureau : l'édition s'exécute dans la session native de Studio).
 - Plugin de confiance : Studio l'installe depuis le catalogue AIVERSE-PACKAGES, ou depuis un dossier local en mode Dev après un avertissement.
 - Permissions : `project.read`, `project.write`.
 

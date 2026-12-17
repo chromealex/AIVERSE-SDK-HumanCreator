@@ -21,6 +21,7 @@ with zipfile.ZipFile(archive) as z:
     for name, sha in manifest["files"].items():
         assert hashlib.sha256(z.read("human-creator/" + name)).hexdigest() == sha, name
     assert manifest["abi"] == "aiverse-studio-plugin-1" and manifest["trust"] == "trusted"
+    assert manifest["studio"] == ">=4.1.0 <5.1.0"
     assert manifest["studio"] == json.loads((ROOT / "engine.lock.json").read_text())["studio"]
     with tempfile.TemporaryDirectory() as tmp:
         z.extractall(tmp)

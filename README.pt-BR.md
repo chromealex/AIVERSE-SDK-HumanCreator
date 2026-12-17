@@ -14,7 +14,7 @@ fachada do Human Creator (`studio.human*`, versão de API 1).
 
 ## Requisitos
 
-- AIVERSE Studio `>=4.1.0 <5.0.0` (aplicativo desktop: a edição roda na sessão nativa do Studio).
+- AIVERSE Studio `>=4.1.0 <5.1.0` (aplicativo desktop: a edição roda na sessão nativa do Studio).
 - Plugin confiável: o Studio o instala do catálogo AIVERSE-PACKAGES ou de uma pasta local no modo Dev após um aviso.
 - Permissões: `project.read`, `project.write`.
 
